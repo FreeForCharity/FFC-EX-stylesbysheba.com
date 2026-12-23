@@ -7,7 +7,7 @@ import TermsPage from '../../src/app/terms-of-service/page'
 import VulnDisclosurePage from '../../src/app/vulnerability-disclosure-policy/page'
 import SecurityAckPage from '../../src/app/security-acknowledgements/page'
 import FfcDonationPolicyPage from '../../src/app/free-for-charity-donation-policy/page'
-import { siteConfig } from '../../src/lib/site.config'
+import { charityName, siteConfig } from '../../src/lib/site.config'
 
 /**
  * The policy pages a site publishes as its OWN must be about that site's
@@ -37,7 +37,14 @@ const charityOwnedPolicies = [
 ]
 
 /** True when this site IS the supporting organization (i.e. the template itself). */
-const isSupporterSite = siteConfig.name === siteConfig.supportedBy.name
+const isSupporterSite = charityName === siteConfig.supportedBy.name
+
+/**
+ * The privacy, cookie and terms pages speak for the charity (`charityName`).
+ * The other two still speak for the organization in `siteConfig`.
+ */
+const charityPages = ['Privacy Policy', 'Cookie Policy', 'Terms of Service']
+const nameOn = (page: string) => (charityPages.includes(page) ? charityName : siteConfig.name)
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
 
@@ -75,9 +82,9 @@ describe('policies this site publishes as its own', () => {
     }
   )
 
-  it.each(charityOwnedPolicies)('$name names this organization', ({ Component }) => {
+  it.each(charityOwnedPolicies)('$name names this organization', ({ name, Component }) => {
     const { container } = render(<Component />)
-    expect(container.textContent).toContain(siteConfig.name)
+    expect(container.textContent).toContain(nameOn(name))
   })
 
   // Naming the organization somewhere is not enough: these documents state a
@@ -92,9 +99,9 @@ describe('policies this site publishes as its own', () => {
     {
       name: 'Privacy Policy',
       Component: PrivacyPage,
-      phrase: `At ${siteConfig.name}, accessible from`,
+      phrase: `At ${charityName}, accessible from`,
     },
-    { name: 'Terms of Service', Component: TermsPage, phrase: `provided by ${siteConfig.name}` },
+    { name: 'Terms of Service', Component: TermsPage, phrase: `provided by ${charityName}` },
     {
       name: 'Vulnerability Disclosure Policy',
       Component: VulnDisclosurePage,
@@ -109,7 +116,7 @@ describe('policies this site publishes as its own', () => {
 
   it.each(subjectStatements)(
     '$name states this organization as its subject',
-    ({ Component, phrase }) => {
+    ({ name, Component, phrase }) => {
       const { container } = render(<Component />)
       const text = (container.textContent ?? '').replace(/\s+/g, ' ')
 
@@ -118,7 +125,7 @@ describe('policies this site publishes as its own', () => {
       // The supporting organization must not be the subject instead. Skipped
       // when this site IS that organization, where the two names are the same
       // string and the assertion would contradict the one above.
-      if (!isSupporterSite) {
+      if (nameOn(name) !== siteConfig.supportedBy.name) {
         expect(text).not.toContain(
           `${siteConfig.supportedBy.name} is committed to ensuring the security`
         )

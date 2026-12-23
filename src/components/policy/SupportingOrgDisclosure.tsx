@@ -1,5 +1,5 @@
 import React from 'react'
-import { siteConfig } from '@/lib/site.config'
+import { charityName, siteConfig } from '@/lib/site.config'
 import { GTM_ID } from '@/lib/analytics.config'
 
 /**
@@ -26,7 +26,7 @@ export default function SupportingOrgDisclosure() {
   // infrastructure, so there is no third party to disclose and no split in
   // responsibility to explain. Render nothing rather than a self-referential
   // paragraph — which is exactly what this template itself renders.
-  if (siteConfig.name === supporter) return null
+  if (charityName === supporter) return null
 
   const analyticsEnabled = GTM_ID.trim() !== ''
 
@@ -36,7 +36,7 @@ export default function SupportingOrgDisclosure() {
   return (
     <div>
       <p className={p}>
-        {siteConfig.name} participates in the free website program run by{' '}
+        {charityName} participates in the free website program run by{' '}
         <a
           href={siteConfig.supportedBy.url}
           className="text-[#0062cc] underline"
@@ -57,7 +57,7 @@ export default function SupportingOrgDisclosure() {
       </p>
 
       <p className="text-[14px] text-[#333] pb-[6px] leading-[24px] font-[700]">
-        What {siteConfig.name} is responsible for
+        What {charityName} is responsible for
       </p>
       <ul className="list-disc pl-[20px] space-y-[6px] pb-[10px]">
         <li className={li}>
@@ -65,7 +65,7 @@ export default function SupportingOrgDisclosure() {
         </li>
         <li className={li}>
           Answering you about your personal data. Requests described in this policy come to{' '}
-          {siteConfig.name} at the address in the Contact section — not to {supporter}. If a request
+          {charityName} at the address in the Contact section — not to {supporter}. If a request
           reaches {supporter} first, they pass it to us.
         </li>
       </ul>
@@ -107,7 +107,7 @@ export default function SupportingOrgDisclosure() {
       <ul className="list-disc pl-[20px] space-y-[6px] pb-[10px]">
         <li className={li}>
           Server and security logs held by the hosting, DNS and CDN providers are kept under those
-          providers&apos; own retention schedules. {siteConfig.name} does not receive them as
+          providers&apos; own retention schedules. {charityName} does not receive them as
           identifiable records and cannot delete an individual entry from them on request.
         </li>
         <li className={li}>
@@ -124,7 +124,7 @@ export default function SupportingOrgDisclosure() {
       <p className={p}>
         {supporter}&apos;s own policies govern its separate services, including the supporter and
         volunteer accounts on its hub. Those are linked in the footer of this site and are distinct
-        from this policy, which covers {siteConfig.name} and this website only.
+        from this policy, which covers {charityName} and this website only.
       </p>
     </div>
   )
