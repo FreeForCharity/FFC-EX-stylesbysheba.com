@@ -1,5 +1,5 @@
 import React from 'react'
-import { mailtoHref, siteConfig, siteUrl } from '@/lib/site.config'
+import { charityName, mailtoHref, siteConfig, siteUrl } from '@/lib/site.config'
 
 /**
  * The organization's own contact details, for use in policy pages.
@@ -24,7 +24,8 @@ export default function ContactDetails({ heading }: { heading?: string }) {
       )}
       <ul className="list-disc pl-[20px] space-y-[6px]">
         <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-          <strong>Organization:</strong> {siteConfig.name}
+          <strong>Organization:</strong> {charityName}, care of Free For Charity, which provides
+          this website
         </li>
         <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
           <strong>Email:</strong>{' '}

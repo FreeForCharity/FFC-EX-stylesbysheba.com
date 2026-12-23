@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { mailtoHref, siteConfig, siteUrl } from '@/lib/site.config'
+import { charityName, mailtoHref, siteConfig, siteUrl } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import SupportingOrgDisclosure from '@/components/policy/SupportingOrgDisclosure'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
-  description: `Privacy Policy for ${siteConfig.name}`,
+  description: `Privacy Policy for ${charityName}`,
   path: '/privacy-policy',
 })
 
@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            At {siteConfig.name}, accessible from{' '}
+            At {charityName}, accessible from{' '}
             {/*
               siteUrl(), not siteConfig.url -- see ContactDetails: the origin
               alone drops the GitHub Pages base path and links off this site.
@@ -46,8 +46,8 @@ export default function PrivacyPolicy() {
             it. By using this website you agree to the terms of this policy.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            This policy covers {siteConfig.name} and this website only. Section 2 explains how the
-            site is provided and what that means for the commitments made here.
+            This policy covers {charityName} and this website only. Section 2 explains how the site
+            is provided and what that means for the commitments made here.
           </p>
 
           {/* Section 2 */}
@@ -59,8 +59,8 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            {siteConfig.name} is the organization responsible for this website and for the personal
-            data described in this policy. Our contact details are in the Contact section below.
+            {charityName} is the organization responsible for this website and for the personal data
+            described in this policy. Our contact details are in the Contact section below.
           </p>
           <ContactDetails />
           <div className="pt-[14px]">
@@ -76,88 +76,17 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>3.1. Comments</strong>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+            <strong>3.1. Cookies</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            When visitors leave comments on the site, we collect:
+            The Cookie Policy on this site lists the cookies we use, what each one is for, how long
+            it lasts and how to turn off the optional ones. This site has no visitor comments and no
+            sign-in, so it sets no cookies for either.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Data from the comments form:</strong> This includes your name, email address,
-              website, and the comment itself.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>IP Address and Browser User Agent String:</strong> To assist with spam
-              detection and enhance security.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Gravatar Service:</strong> An anonymized string created from your email
-              address (also called a hash) may be provided to the Gravatar service to see if you are
-              using it. After approval of your comment, your profile picture (if available) is
-              visible to the public in the context of your comment. The Gravatar service privacy
-              policy is available here: Gravatar Privacy Policy
-            </li>
-          </ul>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.2. Media</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            If you upload images to the website:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Embedded Location Data:</strong> Please avoid uploading images with embedded
-              location data (EXIF GPS) included. Visitors can download and extract any location data
-              from images on the website.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.3. Cookies</strong>
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our website uses cookies to enhance your browsing experience:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Comments Cookies:</strong> When you leave a comment, you may opt-in to saving
-              your name, email address, and website in cookies. These are for your convenience for
-              future comments and last for one year.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Login Cookies:</strong> When you log in, we set up cookies to save your login
-              information and screen display choices.
-              <ul className="list-disc list-inside ml-[1rem] mt-[4px] pb-[1em] space-y-[2px]">
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Login cookies last for two days.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Screen options cookies last for one year.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Selecting “Remember Me” extends login retention to two weeks.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Logging out removes login cookies.
-                </li>
-              </ul>
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Temporary Cookies:</strong> Visiting our login page sets a temporary cookie to
-              determine if your browser accepts cookies. It contains no personal data and is
-              discarded when you close your browser.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Editing or Publishing Articles:</strong> This sets an additional cookie in
-              your browser, indicating the post ID of the article you just edited. It expires after
-              one day.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.4. Microsoft Forms - Application Forms</strong>
+            <strong>3.2. Microsoft Forms - Application Forms</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             We use Microsoft Forms (forms.office.com) for our charity application process. When you
@@ -176,7 +105,7 @@ export default function PrivacyPolicy() {
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Additional Third-Party Services:</strong> Microsoft Forms may use additional
               services (including HubSpot) for form analytics and feedback collection. These are
-              controlled by Microsoft, not {siteConfig.name}.
+              controlled by Microsoft, not {charityName}.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Privacy Policy:</strong> Review Microsoft&apos;s privacy practices at{' '}
@@ -192,7 +121,7 @@ export default function PrivacyPolicy() {
           </ul>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.5. Embedded Content from Other Websites</strong>
+            <strong>3.3. Embedded Content from Other Websites</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             Articles on this site may include embedded content (e.g., videos, images, articles).
@@ -266,10 +195,6 @@ export default function PrivacyPolicy() {
               behalf, such as sending out newsletters or surveys.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Spam Detection Services:</strong> Visitor comments may be checked through
-              automated spam detection services.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Legal Obligations:</strong> We may disclose your information if required to do
               so by law or in response to valid requests by public authorities.
             </li>
@@ -285,30 +210,9 @@ export default function PrivacyPolicy() {
           </ol>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>6.1. Comments</strong>
+            This site has no visitor comments and no user accounts, so it keeps no records of
+            either. How long each cookie lasts is in our Cookie Policy.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Retention Period:</strong> Comments and their metadata are retained
-              indefinitely. This allows us to recognize and approve any follow-up comments
-              automatically.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>6.2. Registered Users</strong>
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>User Profiles:</strong> For users that register on our website, we store the
-              personal information provided in their user profile.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>User Rights:</strong> All users can see, edit, or delete their personal
-              information at any time (except for changing their username). Website administrators
-              can also view and edit this information.
-            </li>
-          </ul>
 
           {/* Section 7 */}
           <ol className="list-decimal list-inside pb-[1em]" start={7}>
@@ -430,7 +334,7 @@ export default function PrivacyPolicy() {
             supplements the rest of this policy.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>We do not sell or share your personal information.</strong> {siteConfig.name}
+            <strong>We do not sell or share your personal information.</strong> {charityName}
             does not sell personal information, and does not share it for cross-context behavioral
             advertising, as those terms are defined by California law — and has not done so in the
             preceding 12 months. We do not knowingly collect or sell the personal information of
@@ -610,7 +514,7 @@ export default function PrivacyPolicy() {
             <strong>16.1. Who handles privacy questions</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Questions and requests about this policy are handled by {siteConfig.name} at the contact
+            Questions and requests about this policy are handled by {charityName} at the contact
             address above. We have not designated a statutory Data Protection Officer; if your
             enquiry is one that requires an escalation route, write to us and we will tell you how
             it will be handled and by whom.

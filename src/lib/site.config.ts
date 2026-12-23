@@ -363,3 +363,6 @@ export function donateHref(): string {
 export function volunteerHref(): string {
   return linkOrEmail(siteConfig.volunteerUrl, `Volunteering with ${siteConfig.name}`)
 }
+
+/** The charity these policies speak for. `siteConfig` still holds Free For Charity's own details. */
+export const charityName = 'Styles by Sheba'

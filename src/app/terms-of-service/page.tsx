@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/lib/site.config'
+import { charityName, siteConfig } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
-  description: `Terms of Service for ${siteConfig.name}`,
+  description: `Terms of Service for ${charityName}`,
   path: '/terms-of-service',
 })
 
@@ -21,7 +21,7 @@ export default function TermsOfService() {
 
           {/* Main Title */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
-            {siteConfig.name} Terms of Service
+            {charityName} Terms of Service
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">&nbsp;</p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">&nbsp;</p>
@@ -33,11 +33,11 @@ export default function TermsOfService() {
             Introduction
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Welcome to {siteConfig.name}. These Terms of Service (“Terms”) govern your access to and
-            use of this website and the services offered through it (collectively, “Services”),
-            provided by {siteConfig.name} (“we,” “us,” or “our”). By accessing or using our
-            Services, you agree to be bound by these Terms. If you do not agree to these Terms,
-            please do not use our Services.
+            Welcome to {charityName}. These Terms of Service (“Terms”) govern your access to and use
+            of this website and the services offered through it (collectively, “Services”), provided
+            by {charityName} (“we,” “us,” or “our”). By accessing or using our Services, you agree
+            to be bound by these Terms. If you do not agree to these Terms, please do not use our
+            Services.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             This website is provided through the free website program run by{' '}
@@ -49,8 +49,8 @@ export default function TermsOfService() {
             >
               {siteConfig.supportedBy.name}
             </a>
-            . {siteConfig.supportedBy.name} supplies the hosting and infrastructure;{' '}
-            {siteConfig.name} remains responsible for this site&apos;s content and for these Terms.{' '}
+            . {siteConfig.supportedBy.name} supplies the hosting and infrastructure; {charityName}{' '}
+            remains responsible for this site&apos;s content and for these Terms.{' '}
             {siteConfig.supportedBy.name}&apos;s own terms govern its separate services and are not
             incorporated into these Terms. How this arrangement affects your personal data is set
             out in our Privacy Policy.
@@ -103,14 +103,14 @@ export default function TermsOfService() {
               Collecting or storing personal data about other users without their consent.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Using the Services to solicit funds outside the scope of {siteConfig.name}’s mission.
+              Using the Services to solicit funds outside the scope of {charityName}’s mission.
             </li>
           </ul>
 
           {/* Donations */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Donations</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            All donations made to {siteConfig.name} are voluntary and non-refundable. By making a
+            All donations made to {charityName} are voluntary and non-refundable. By making a
             donation, you agree to our Donation Policy, which is incorporated by reference into
             these Terms.
           </p>
@@ -118,8 +118,8 @@ export default function TermsOfService() {
           {/* Payments */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Payments</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            All payments made to {siteConfig.name} are voluntary and non-refundable. No refunds will
-            be given due to the nonprofit nature of {siteConfig.name}.
+            All payments made to {charityName} are voluntary and non-refundable. No refunds will be
+            given due to the nonprofit nature of {charityName}.
           </p>
 
           {/* Intellectual Property */}
@@ -130,7 +130,7 @@ export default function TermsOfService() {
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">Ownership</h2>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             All content, trademarks, logos, and other intellectual property included in our Services
-            are the property of {siteConfig.name} or its licensors. You agree not to use, reproduce,
+            are the property of {charityName} or its licensors. You agree not to use, reproduce,
             distribute, or create derivative works based on our intellectual property without our
             express written consent.
           </p>
@@ -157,10 +157,10 @@ export default function TermsOfService() {
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             Our Services may contain links to third-party websites or services that are not owned or
-            controlled by {siteConfig.name}. We are not responsible for the content, privacy
-            policies, or practices of any third-party websites or services. You acknowledge and
-            agree that {siteConfig.name} shall not be liable for any damages or loss caused by or in
-            connection with your use of any third-party websites or services.
+            controlled by {charityName}. We are not responsible for the content, privacy policies,
+            or practices of any third-party websites or services. You acknowledge and agree that{' '}
+            {charityName} shall not be liable for any damages or loss caused by or in connection
+            with your use of any third-party websites or services.
           </p>
 
           {/* Disclaimer of Warranties */}
@@ -168,11 +168,11 @@ export default function TermsOfService() {
             Disclaimer of Warranties
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our Services are provided on an “as is” and “as available” basis. {siteConfig.name}{' '}
-            makes no representations or warranties of any kind, express or implied, regarding the
-            use or the results of our Services in terms of accuracy, reliability, or otherwise. We
-            disclaim all warranties, express or implied, including, but not limited to, implied
-            warranties of merchantability, fitness for a particular purpose, and non-infringement.
+            Our Services are provided on an “as is” and “as available” basis. {charityName} makes no
+            representations or warranties of any kind, express or implied, regarding the use or the
+            results of our Services in terms of accuracy, reliability, or otherwise. We disclaim all
+            warranties, express or implied, including, but not limited to, implied warranties of
+            merchantability, fitness for a particular purpose, and non-infringement.
           </p>
 
           {/* Limitation of Liability */}
@@ -180,7 +180,7 @@ export default function TermsOfService() {
             Limitation of Liability
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            To the fullest extent permitted by law, {siteConfig.name} shall not be liable for any
+            To the fullest extent permitted by law, {charityName} shall not be liable for any
             indirect, incidental, special, consequential, or punitive damages, or any loss of
             profits or revenues, whether incurred directly or indirectly, or any loss of data, use,
             goodwill, or other intangible losses, resulting from:
@@ -207,7 +207,7 @@ export default function TermsOfService() {
             Indemnification
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You agree to indemnify, defend, and hold harmless {siteConfig.name}, its officers,
+            You agree to indemnify, defend, and hold harmless {charityName}, its officers,
             directors, employees, and agents, from and against any and all claims, liabilities,
             damages, losses, and expenses, including reasonable attorneys’ fees, arising out of or
             in any way connected with your access to or use of our Services, or your violation of
@@ -220,7 +220,7 @@ export default function TermsOfService() {
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             These Terms shall be governed by and construed in accordance with the laws of the United
-            States and the State of North Carolina, without regard to its conflict of law
+            States and the Commonwealth of Virginia, without regard to its conflict of law
             principles.
           </p>
 
@@ -252,8 +252,7 @@ export default function TermsOfService() {
           </p>
           <ContactDetails />
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] pt-[10px]">
-            Thank you for supporting {siteConfig.name} and for complying with these Terms of
-            Service.
+            Thank you for supporting {charityName} and for complying with these Terms of Service.
           </p>
         </div>
       </div>

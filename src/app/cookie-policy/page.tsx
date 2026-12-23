@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/lib/site.config'
+import { charityName } from '@/lib/site.config'
 import ContactDetails from '@/components/policy/ContactDetails'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Cookie Policy',
-  description: `Cookie Policy for ${siteConfig.name}`,
+  description: `Cookie Policy for ${charityName}`,
   path: '/cookie-policy',
 })
 
