@@ -1,0 +1,2 @@
+/**handles:tabby-print**/
+@media print{.noprint,.responsive-tabs .responsive-tabs__list{display:none}.responsive-tabs h2.tabtitle{display:block!important}.responsive-tabs .responsive-tabs__heading{background:0 0;border:none;display:block;font-size:22px;font-weight:700;text-transform:inherit;margin:0!important;padding:10px 0 0}.responsive-tabs .responsive-tabs__panel{display:block!important;background:0 0;border:none;padding:0}}
