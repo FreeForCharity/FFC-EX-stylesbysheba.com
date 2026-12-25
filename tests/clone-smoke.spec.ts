@@ -92,6 +92,11 @@ test('Load More adds posts to the home page', async ({ page }) => {
   const before = await posts.count()
   await page.locator('.append-button').click()
   await expect.poll(() => posts.count()).toBeGreaterThan(before)
+  for (let i = 0; i < 6; i++) {
+    const now = await posts.count()
+    await page.locator('.append-button').click()
+    await expect.poll(() => posts.count()).toBeGreaterThan(now)
+  }
   // Each added card shows its own words, not the first post's again.
   await expect(page.locator('.blog_grid_con', { hasText: 'Just wanted to check in' })).toHaveCount(
     1

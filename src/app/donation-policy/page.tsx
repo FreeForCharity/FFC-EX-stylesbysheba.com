@@ -64,8 +64,9 @@ export default function DonationPolicy() {
             Privacy
           </h2>
           <p>
-            Donor information is kept confidential and will not be shared with third parties except
-            as required by law.
+            Donations are paid through PayPal, which handles payment details under its own privacy
+            policy. We keep donor information confidential and do not share it with anyone else,
+            except as required by law.
           </p>
 
           <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4">
