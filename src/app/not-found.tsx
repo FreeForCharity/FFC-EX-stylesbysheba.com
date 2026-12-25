@@ -65,7 +65,14 @@ export default function NotFound() {
 
           <div className="bg-[#f9f9f9] border-l-[5px] border-[#cccccc] p-[20px] mt-[30px] mb-[30px]">
             <p className="text-[14px] font-[500] leading-[25px] text-[#666]">
-              Think this page should exist? Tell us by email at{' '}
+              Think this page should exist? Let us know through our{' '}
+              <Link
+                href={siteConfig.vulnerabilityDisclosurePath}
+                className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
+              >
+                Vulnerability Disclosure Policy
+              </Link>{' '}
+              contact route, or email{' '}
               <a
                 href={mailtoHref()}
                 className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
