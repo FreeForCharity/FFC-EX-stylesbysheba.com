@@ -47,6 +47,22 @@ export default function NotFound() {
             </li>
             <li className="text-[#666] font-[500]">
               <Link
+                href="/services"
+                className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
+              >
+                Price list, services and specials
+              </Link>
+            </li>
+            <li className="text-[#666] font-[500]">
+              <Link
+                href="/contact"
+                className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
+              >
+                Contact
+              </Link>
+            </li>
+            <li className="text-[#666] font-[500]">
+              <Link
                 href="/privacy-policy"
                 className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
               >

@@ -185,7 +185,7 @@
     if (!box) {
       // Some themes print the words loose, beside the title and the date.
       var loose = texts(card).filter(function (t) {
-        return text(t).length > 40 && !up(t, function (n) {
+        return text(t).length > 40 && !up(t.parentNode, function (n) {
           return /^(?:a|h[1-6]|p|span|time|button|li)$/.test(tag(n)) && card.contains(n) && n !== card
         })
       })[0]

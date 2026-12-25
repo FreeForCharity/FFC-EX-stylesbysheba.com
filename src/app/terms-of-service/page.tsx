@@ -16,15 +16,13 @@ export default function TermsOfService() {
         <div className="aria-font">
           {/* Effective Date */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 12-24-2026</em>
+            <em>Effective Date: December 24, 2026</em>
           </p>
 
           {/* Main Title */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
             {charityName} Terms of Service
           </h1>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">&nbsp;</p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">&nbsp;</p>
 
           {/* Empty spacing removed — use margin if needed */}
 
@@ -90,8 +88,12 @@ export default function TermsOfService() {
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Donations</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             All donations made to {charityName} are voluntary and generally non-refundable, except
-            as our Donation Policy says. By making a donation, you agree to our Donation Policy,
-            which is incorporated by reference into these Terms.
+            as our{' '}
+            <a href={sitePath('/donation-policy/')} className="text-[#0062cc] underline">
+              Donation Policy
+            </a>{' '}
+            says. By making a donation, you agree to that policy, which is incorporated by reference
+            into these Terms.
           </p>
 
           {/* Payments */}
@@ -133,8 +135,11 @@ export default function TermsOfService() {
           {/* Privacy */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Privacy</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Your privacy is important to us. Please review our Privacy Policy, which describes how
-            we collect, use, and disclose information about you.
+            Your privacy is important to us. Please review our{' '}
+            <a href={sitePath('/privacy-policy/')} className="text-[#0062cc] underline">
+              Privacy Policy
+            </a>
+            , which describes how we collect, use, and disclose information about you.
           </p>
 
           {/* Third-Party Links */}
