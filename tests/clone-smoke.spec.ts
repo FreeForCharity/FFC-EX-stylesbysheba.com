@@ -56,3 +56,51 @@ for (const path of PAGES) {
     for (const e of errors) test.info().annotations.push({ type: 'pageerror', description: e })
   })
 }
+
+// Without this the not-found page keeps the template's own footer, which asks
+// for a charity's EIN and donations.
+test('not-found page uses the site design and footer', async ({ page }) => {
+  const broken: string[] = []
+  page.on('response', (r) => {
+    const kind = r.request().resourceType()
+    if (['stylesheet', 'script', 'image', 'font'].includes(kind) && r.status() >= 400) {
+      broken.push(`${r.status()} ${r.url()}`)
+    }
+  })
+  await page.goto('404.html')
+  await expect(page.getByRole('heading', { name: /can.t find that page/i })).toBeVisible()
+  const footer = page.locator('#ffc-standard-footer')
+  await expect(footer).toHaveCount(1)
+  await expect(footer.getByRole('link', { name: 'Free For Charity' })).toBeVisible()
+  await expect(footer.getByRole('link', { name: 'Manage this site' })).toBeVisible()
+  await expect(page.locator('body')).not.toContainText('Awaiting information')
+  await expect(page.locator('[aria-current="page"]')).toHaveCount(0)
+  expect(broken).toEqual([])
+})
+
+// These replace what WordPress did on the server.
+test('search lists matching posts', async ({ page }) => {
+  await page.goto('search/?s=gift+card')
+  const results = page.locator('#ffc-search-results')
+  await expect(results.getByRole('link').first()).toBeVisible()
+  await expect(results).toContainText(/gift/i)
+})
+
+test('Load More adds posts to the home page', async ({ page }) => {
+  await page.goto('index.html')
+  const posts = page.locator('a[href*="/20"], a[href^="20"]')
+  const before = await posts.count()
+  await page.getByText(/^\s*load more\s*$/i).click()
+  await expect.poll(() => posts.count()).toBeGreaterThan(before)
+})
+
+test('an old short address opens its page', async ({ page }) => {
+  await page.goto('?page_id=18')
+  await expect(page).toHaveURL(/\/services\/$/)
+})
+
+test('price list tabs open and show formatted text', async ({ page }) => {
+  await page.goto('services/')
+  await expect(page.locator('body')).not.toContainText('<p')
+  await expect(page.locator('body')).not.toContainText('</')
+})

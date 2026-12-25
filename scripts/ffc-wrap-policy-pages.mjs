@@ -157,10 +157,11 @@ function lift(url, up) {
  * The shell is the home page, but the wrapped page lives `depth` folders down,
  * so every relative reference has to climb back up or it 404s. Rewriting
  * (rather than a <base> tag) keeps in-page `#anchors` working and stays
- * correct under a Pages basePath.
+ * correct under a Pages basePath. Pass a string as `depth` to use that prefix
+ * instead: GitHub Pages serves 404.html at any depth, so it needs the site root.
  */
 export function liftRelativeUrls(html, depth) {
-  const up = '../'.repeat(depth);
+  const up = typeof depth === 'string' ? depth : '../'.repeat(depth);
   if (!up) return html;
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
@@ -222,6 +223,10 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     liftRelativeUrls(shell.slice(region[1]), depth);
   const title = titleOf(policyHtml);
   if (title) out = out.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`);
+  // The shell's menu marks Home as the page being viewed; this is not Home.
+  out = out
+    .replace(/\s(?:current-menu-item|current_page_item)(?=[\s"'])/g, '')
+    .replace(/\saria-current=["']page["']/gi, '');
   // The shell is the home page: its canonical and description describe `/`.
   out = out.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
   out = out.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
@@ -245,6 +250,21 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
 /** A page Next.js rendered (it loads /_next/ chunks), not a cloned WordPress page. */
 export function isNextBuilt(html) {
   return /<script\b[^>]*\ssrc=["'][^"']*\/_next\/static\//i.test(String(html));
+}
+
+/**
+ * The not-found page in the site's own design. GitHub Pages serves out/404.html
+ * for an unknown address at any depth, so the shell's links are prefixed with
+ * the site root, read from the page's own /_next/ URLs ("/" or "/<repo>/").
+ */
+export function wrapNotFoundPage(shellHtml, notFoundHtml) {
+  const m = /\ssrc=["']((?:\/[^"'/]+)*\/)_next\/static\//i.exec(String(notFoundHtml));
+  if (!m) return null;
+  const out = wrapPolicyPage(shellHtml, notFoundHtml, null, m[1]);
+  if (!out) return null;
+  return out
+    .replace(/<meta\b[^>]*\sname=["']robots["'][^>]*>/gi, '')
+    .replace(/<\/title>/i, () => '</title><meta name="robots" content="noindex, nofollow">');
 }
 
 /** Re-wrap every policy page present in outDir. Returns the routes changed. */
@@ -271,6 +291,15 @@ export function wrapPolicyPages(outDir) {
       writeFileSync(p, wrapped);
       if (!done.includes(route)) done.push(route);
     }
+  }
+  for (const p of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
+    if (!existsSync(p)) continue;
+    const page = readFileSync(p, 'utf8');
+    if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) continue;
+    const wrapped = wrapNotFoundPage(shell, page);
+    if (!wrapped) continue;
+    writeFileSync(p, wrapped);
+    if (!done.includes('404')) done.push('404');
   }
   return done;
 }
