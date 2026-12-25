@@ -153,28 +153,26 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name:
-    'Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!',
-  tagline:
-    'Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!',
+  name: 'Styles By Sheba',
+  tagline: 'Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!',
   mission:
-    'Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!. The website of Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond! at stylesbysheba.com.',
+    'Styles By Sheba is a mobile hair stylist serving Richmond, Virginia and beyond, with natural hair care, braids, locs, color and the Styles for Grades program.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!. The website of Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond! at stylesbysheba.com.',
+    'Styles By Sheba is a mobile hair stylist serving Richmond, Virginia and beyond, with natural hair care, braids, locs, color and the Styles for Grades program.',
   shortDescription:
-    'Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!. The website of Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond! at stylesbysheba.com.',
+    'Styles By Sheba is a mobile hair stylist serving Richmond, Virginia and beyond, with natural hair care, braids, locs, color and the Styles for Grades program.',
   url: 'https://freeforcharity.github.io',
-  twitterHandle: '',
-  contactEmail: '',
-  keywords: ['Styles By Sheba - Mobile stylist taking care of all your hair care needs in Richmond, VA and beyond!'],
+  twitterHandle: '@stylesbysheba',
+  contactEmail: 'info@stylesbysheba.com',
+  keywords: ['hair stylist', 'mobile stylist', 'natural hair', 'Richmond VA'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
   ein: '',
-  phone: { display: '', tel: '' },
+  phone: { display: '(804) 326-4515', tel: '8043264515' },
   addresses: [],
   taxStatusLabel: '',
   guidestar: { profileUrl: '', directProfileUrl: '' },
