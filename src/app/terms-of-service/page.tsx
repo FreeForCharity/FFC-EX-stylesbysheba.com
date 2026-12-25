@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { charityName, siteConfig } from '@/lib/site.config'
+import { charityName, siteConfig, sitePath } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 
@@ -118,8 +118,15 @@ export default function TermsOfService() {
           {/* Payments */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Payments</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            All payments made to {charityName} are voluntary and non-refundable. No refunds will be
-            given due to the nonprofit nature of {charityName}.
+            Appointments and gift cards are covered by the{' '}
+            <a href={sitePath('/terms-and-conditions/')} className="text-[#0062cc] underline">
+              Terms and Conditions
+            </a>{' '}
+            and the{' '}
+            <a href={sitePath('/gift-card-terms/')} className="text-[#0062cc] underline">
+              Gift Card Terms
+            </a>
+            .
           </p>
 
           {/* Intellectual Property */}

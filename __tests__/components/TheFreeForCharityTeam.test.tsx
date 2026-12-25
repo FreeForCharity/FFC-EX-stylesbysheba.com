@@ -5,6 +5,14 @@ import { render, screen } from '@testing-library/react'
 import TheFreeForCharityTeam from '../../src/components/home-page/TheFreeForCharityTeam'
 import { team } from '../../src/data/team'
 
+// This site ships without a team roster, so the cards are tested with their own.
+jest.mock('@/data/team', () => ({
+  team: [
+    { name: 'Ada Example', role: 'Founder' },
+    { name: 'Ben Sample', role: 'Treasurer' },
+  ],
+}))
+
 describe('TheFreeForCharityTeam component', () => {
   it('should render without crashing', () => {
     render(<TheFreeForCharityTeam />)
@@ -20,6 +28,7 @@ describe('TheFreeForCharityTeam component', () => {
     // One heading per configured member -- the roster size is per-charity
     // content, so it is read from the data rather than pinned to a number.
     const names = screen.getAllByRole('heading', { level: 3 })
+    expect(team).toHaveLength(2)
     expect(names).toHaveLength(team.length)
     // No portrait images anywhere in the team section.
     expect(container.querySelectorAll('img')).toHaveLength(0)

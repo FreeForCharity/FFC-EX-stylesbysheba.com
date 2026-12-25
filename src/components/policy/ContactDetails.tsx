@@ -24,8 +24,7 @@ export default function ContactDetails({ heading }: { heading?: string }) {
       )}
       <ul className="list-disc pl-[20px] space-y-[6px]">
         <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-          <strong>Organization:</strong> {charityName}, care of Free For Charity, which provides
-          this website
+          <strong>Organization:</strong> {charityName}
         </li>
         <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
           <strong>Email:</strong>{' '}

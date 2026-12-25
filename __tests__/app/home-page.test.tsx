@@ -20,6 +20,14 @@ jest.mock('../../src/components/ui/TeamMemberCard', () => {
   }
 })
 
+// This site ships without a team roster, so the cards are tested with their own.
+jest.mock('@/data/team', () => ({
+  team: [
+    { name: 'Ada Example', role: 'Founder' },
+    { name: 'Ben Sample', role: 'Treasurer' },
+  ],
+}))
+
 import HomePage from '../../src/app/home-page'
 
 describe('HomePage (app/home-page)', () => {
