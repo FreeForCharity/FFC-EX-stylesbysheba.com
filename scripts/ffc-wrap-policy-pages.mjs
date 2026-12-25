@@ -218,6 +218,10 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   const depth = depthOverride ?? (route ? String(route).split('/').filter(Boolean).length : 0);
   if (!body || !region) return null;
   const block =
+    `<style>#${WRAP_MARKER} ul{list-style:disc outside;padding-left:28px;margin:0 0 20px}` +
+    `#${WRAP_MARKER} ol{list-style-position:outside;padding-left:28px;margin:0 0 20px}` +
+    `#${WRAP_MARKER} li{display:list-item;margin:0 0 6px}` +
+    `#${WRAP_MARKER} ol li>h1,#${WRAP_MARKER} ol li>h2,#${WRAP_MARKER} ol li>h3{display:inline}</style>` +
     `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;padding:0 20px;` +
     `line-height:1.7">${body}</div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.

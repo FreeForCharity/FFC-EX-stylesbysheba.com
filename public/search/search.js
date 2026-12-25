@@ -56,7 +56,7 @@
               ? 1
               : words.some(has(title))
                 ? 2
-                : text.indexOf(whole) >= 0
+                : (text + '\n' + fold(page.more)).indexOf(whole) >= 0
                   ? 3
                   : 4
       hits.push({ page: page, rank: rank, i: i })

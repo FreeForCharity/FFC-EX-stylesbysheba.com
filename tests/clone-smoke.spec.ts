@@ -92,6 +92,21 @@ test('Load More adds posts to the home page', async ({ page }) => {
   const before = await posts.count()
   await page.locator('.append-button').click()
   await expect.poll(() => posts.count()).toBeGreaterThan(before)
+  // Each added card shows its own words, not the first post's again.
+  await expect(page.locator('.blog_grid_con', { hasText: 'Just wanted to check in' })).toHaveCount(
+    1
+  )
+})
+
+test('the home page blocks nothing it needs', async ({ page }) => {
+  const blocked: string[] = []
+  page.on('console', (m) => {
+    if (/Content Security Policy/i.test(m.text()) && m.type() === 'error') blocked.push(m.text())
+  })
+  await page.goto('index.html')
+  await page.waitForLoadState('load')
+  await page.waitForTimeout(2000)
+  expect(blocked).toEqual([])
 })
 
 test('an old short address opens its page', async ({ page }) => {
@@ -129,11 +144,18 @@ test('home page banner, menu and posts show on every load', async ({ page }) => 
   }
 })
 
-test('photo player finds its pictures', async ({ page, request }) => {
+test('photo player loads its pictures', async ({ page, request }) => {
+  const html = await (await request.get('photo-gallery/')).text()
+  const names = [...html.matchAll(/<object data="[^"]*\/([^"/]+)"/g)].map((m) => m[1])
+  expect(names.length).toBeGreaterThan(0)
+  const loaded: string[] = []
+  page.on('response', (r) => {
+    const name = r.url().split('/').pop()!
+    if (r.status() < 400 && names.includes(name)) loaded.push(name)
+  })
   await page.goto('photo-gallery/')
-  const first = await page.locator('object[data]').first().getAttribute('data')
-  const res = await request.get(new URL(first!, page.url()).href)
-  expect(res.status()).toBe(200)
+  await page.locator('.pa-gallery-player-widget').scrollIntoViewIfNeeded()
+  await expect.poll(() => loaded.length, { timeout: 15_000 }).toBeGreaterThan(0)
 })
 
 test('a near-miss address opens the page meant', async ({ page }) => {
