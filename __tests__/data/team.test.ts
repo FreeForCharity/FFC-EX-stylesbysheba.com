@@ -1,32 +1,28 @@
 import { team } from '../../src/data/team'
 
 describe('Team data integrity', () => {
-  // The roster is per-charity content, so its SIZE and its NAMES are not
-  // asserted -- a rebrand replaces both. What must hold for every fork is that
-  // the roster is non-empty (TheFreeForCharityTeam renders an empty-state
-  // otherwise, covered in that component's own suite) and well-formed.
-  it('should have at least one team member', () => {
-    expect(team.length).toBeGreaterThan(0)
-  })
+  // The roster may be empty: the team section then shows nothing, which its own
+  // suite covers. Whatever is listed must be well-formed.
+  it('should give every team member the required fields', () => {
+    for (const member of team) {
+      expect(member.name).toBeDefined()
+      expect(typeof member.name).toBe('string')
+      expect(member.name.trim().length).toBeGreaterThan(0)
 
-  it.each(team)('team member "$name" should have required fields', (member) => {
-    expect(member.name).toBeDefined()
-    expect(typeof member.name).toBe('string')
-    expect(member.name.trim().length).toBeGreaterThan(0)
+      expect(member.role).toBeDefined()
+      expect(typeof member.role).toBe('string')
+      expect(member.role.trim().length).toBeGreaterThan(0)
 
-    expect(member.role).toBeDefined()
-    expect(typeof member.role).toBe('string')
-    expect(member.role.trim().length).toBeGreaterThan(0)
+      // Photos were removed in favor of initials monograms — no imageUrl field.
+      expect('imageUrl' in member).toBe(false)
 
-    // Photos were removed in favor of initials monograms — no imageUrl field.
-    expect('imageUrl' in member).toBe(false)
-
-    // linkedinUrl is optional; when set it must be an https:// URL on
-    // linkedin.com (or a subdomain) — the only shape TeamMemberCard turns into
-    // a link (safeLinkedInUrl). Enforcing the host here means bad data fails
-    // the suite instead of silently rendering as a non-link.
-    if (member.linkedinUrl !== undefined) {
-      expect(member.linkedinUrl).toMatch(/^https:\/\/([a-z0-9-]+\.)*linkedin\.com(\/|$)/i)
+      // linkedinUrl is optional; when set it must be an https:// URL on
+      // linkedin.com (or a subdomain) — the only shape TeamMemberCard turns into
+      // a link (safeLinkedInUrl). Enforcing the host here means bad data fails
+      // the suite instead of silently rendering as a non-link.
+      if (member.linkedinUrl !== undefined) {
+        expect(member.linkedinUrl).toMatch(/^https:\/\/([a-z0-9-]+\.)*linkedin\.com(\/|$)/i)
+      }
     }
   })
 

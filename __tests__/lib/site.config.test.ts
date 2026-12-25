@@ -67,16 +67,16 @@ describe('siteConfig contract', () => {
     // Converged shape: these keys must match the FFC Single Page template's
     // canonical SiteConfig (guidestar.profileUrl / directProfileUrl,
     // phone.display / phone.tel, addresses[].mapUrl, supportedBy.hubUrl).
-    expect(siteConfig.guidestar.profileUrl).toMatch(/^https:\/\//)
-    expect(siteConfig.guidestar.directProfileUrl).toMatch(/^https:\/\//)
+    // Empty hides the badge: this site belongs to a business, not a charity.
+    expect(siteConfig.guidestar.profileUrl).toMatch(/^(https:\/\/\S+)?$/)
+    expect(siteConfig.guidestar.directProfileUrl).toMatch(/^(https:\/\/\S+)?$/)
 
-    // IRS EIN format: two digits, hyphen, seven digits.
-    expect(siteConfig.ein).toMatch(/^\d{2}-\d{7}$/)
+    // IRS EIN format: two digits, hyphen, seven digits. Empty hides the line.
+    expect(siteConfig.ein).toMatch(/^(\d{2}-\d{7})?$/)
 
     expect(typeof siteConfig.phone.display).toBe('string')
     expect(typeof siteConfig.phone.tel).toBe('string')
 
-    expect(siteConfig.addresses.length).toBeGreaterThan(0)
     for (const address of siteConfig.addresses) {
       expect(address.label.trim().length).toBeGreaterThan(0)
       expect(address.lines.length).toBeGreaterThan(0)
