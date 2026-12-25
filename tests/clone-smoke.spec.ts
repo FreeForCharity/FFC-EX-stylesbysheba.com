@@ -92,6 +92,19 @@ test('Load More adds posts to the home page', async ({ page }) => {
   const before = await posts.count()
   await page.locator('.append-button').click()
   await expect.poll(() => posts.count()).toBeGreaterThan(before)
+  // Each added card shows its own words, not the first post's again.
+  await expect(page.locator('.blog_grid_con', { hasText: 'Just wanted to check in' })).toHaveCount(1)
+})
+
+test('the home page blocks nothing it needs', async ({ page }) => {
+  const blocked: string[] = []
+  page.on('console', (m) => {
+    if (/Content Security Policy/i.test(m.text()) && m.type() === 'error') blocked.push(m.text())
+  })
+  await page.goto('index.html')
+  await page.waitForLoadState('load')
+  await page.waitForTimeout(2000)
+  expect(blocked).toEqual([])
 })
 
 test('an old short address opens its page', async ({ page }) => {

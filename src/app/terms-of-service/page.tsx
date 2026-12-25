@@ -52,8 +52,7 @@ export default function TermsOfService() {
             . {siteConfig.supportedBy.name} supplies the hosting and infrastructure; {charityName}{' '}
             remains responsible for this site&apos;s content and for these Terms.{' '}
             {siteConfig.supportedBy.name}&apos;s own terms govern its separate services and are not
-            incorporated into these Terms. How this arrangement affects your personal data is set
-            out in our Privacy Policy.
+            incorporated into these Terms.
           </p>
 
           {/* Use of Services */}
@@ -90,19 +89,19 @@ export default function TermsOfService() {
           {/* Donations */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Donations</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            All donations made to {charityName} are voluntary and non-refundable. By making a
-            donation, you agree to our Donation Policy, which is incorporated by reference into
-            these Terms.
+            All donations made to {charityName} are voluntary and generally non-refundable, except
+            as our Donation Policy says. By making a donation, you agree to our Donation Policy,
+            which is incorporated by reference into these Terms.
           </p>
 
           {/* Payments */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">Payments</h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Appointments and gift cards are covered by the{' '}
-            <a href={sitePath('/terms-and-conditions/')} className="text-[#0062cc] underline">
-              Terms and Conditions
+            Appointments, travel fees and payment are explained in the{' '}
+            <a href={sitePath('/faq/')} className="text-[#0062cc] underline">
+              FAQ
             </a>{' '}
-            and the{' '}
+            and gift cards in the{' '}
             <a href={sitePath('/gift-card-terms/')} className="text-[#0062cc] underline">
               Gift Card Terms
             </a>

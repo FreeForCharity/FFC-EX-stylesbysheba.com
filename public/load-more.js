@@ -183,6 +183,18 @@
   function setExcerpt(card, words) {
     var box = named(card, 'excerpt')
     if (!box) {
+      // Some themes print the words loose, beside the title and the date.
+      var loose = texts(card).filter(function (t) {
+        return text(t).length > 40 && !up(t, function (n) {
+          return /^(?:a|h[1-6]|p|span|time|button|li)$/.test(tag(n)) && card.contains(n) && n !== card
+        })
+      })[0]
+      if (loose) {
+        loose.nodeValue = words
+        return
+      }
+    }
+    if (!box) {
       var plain = function (n) {
         return (
           !/^(?:a|h[1-6]|ul|time|iframe|button)$/.test(tag(n)) &&
