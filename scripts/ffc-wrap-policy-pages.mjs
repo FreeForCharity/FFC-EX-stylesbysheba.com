@@ -82,7 +82,11 @@ export function contentRegion(html) {
     const innerEnd = html.lastIndexOf('</', end - 1);
     if (innerEnd >= innerStart) return [innerStart, innerEnd];
   }
-  return null;
+  // The Kyma theme's home page has no content element; its template marks where
+  // the header ends and the footer starts.
+  const top = /<!--\s*End Main Header\s*-->/i.exec(html);
+  const foot = top && /<!--\s*footer\s*-->/i.exec(html.slice(top.index));
+  return foot ? [top.index + top[0].length, top.index + foot.index] : null;
 }
 
 /**
@@ -177,7 +181,7 @@ export function liftRelativeUrls(html, depth) {
       /(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,
       (m, a, css, z) => a + liftCssUrls(css, up) + z,
     )
-    .replace(/(\sstyle=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
+    .replace(/(\s(?:style|data-bg-image)=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
       dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
     );
 }
@@ -189,7 +193,7 @@ export function liftRelativeUrls(html, depth) {
  */
 function liftCssUrls(css, up) {
   return css.replace(
-    /(?<![\w$.-])(url\(\s*)("|'|&quot;|&#39;|&#x27;)?((?:(?!&quot;|&#39;|&#x27;)[^"')])+?)\2?(\s*\))/gi,
+    /(?<![\w$.-])(url\(\s*)("|'|&quot;|&#0?39;|&#x27;)?((?:(?!&quot;|&#0?39;|&#x27;)[^"')])+?)\2?(\s*\))/gi,
     (m, a, q = '', v, z) => `${a}${q}${lift(v, up)}${q}${z}`,
   );
 }
@@ -227,6 +231,10 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   out = out
     .replace(/\s(?:current-menu-item|current_page_item)(?=[\s"'])/g, '')
     .replace(/\saria-current=["']page["']/gi, '');
+  // Home-only helpers: old short addresses and the latest-posts button.
+  out = out
+    .replace(/<script id="ffc-short-links">[\s\S]*?<\/script\b[^>]*>/gi, '')
+    .replace(/<script\b[^>]*load-more\.js[^>]*><\/script\b[^>]*>/gi, '');
   // The shell is the home page: its canonical and description describe `/`.
   out = out.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
   out = out.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
@@ -263,6 +271,7 @@ export function wrapNotFoundPage(shellHtml, notFoundHtml) {
   const out = wrapPolicyPage(shellHtml, notFoundHtml, null, m[1]);
   if (!out) return null;
   return out
+    .replace(/<head[^>]*>/i, (h) => `${h}<script src="${m[1]}near-miss.js"></script>`)
     .replace(/<meta\b[^>]*\sname=["']robots["'][^>]*>/gi, '')
     .replace(/<\/title>/i, () => '</title><meta name="robots" content="noindex, nofollow">');
 }

@@ -18,7 +18,7 @@ export default function DonationPolicy() {
 
         <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px]">
           <p>
-            <strong>Effective Date:</strong> January 1, 2024
+            <strong>Effective Date:</strong> December 24, 2026
           </p>
 
           <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4">
@@ -43,17 +43,14 @@ export default function DonationPolicy() {
             Use of Donations
           </h2>
           <p>
-            Donations support {siteConfig.name}&apos;s mission and the administrative costs
-            necessary to carry it out: {siteConfig.mission}
+            Donations made through this website support the Styles for Grades Program, which rewards
+            students for their school results.
           </p>
 
           <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4">
             Donation Processing
           </h2>
-          <p>
-            Donations are processed securely through our payment partners. You will receive a
-            receipt for tax purposes via email after your donation is processed.
-          </p>
+          <p>Donations are processed by PayPal, which emails you a payment confirmation.</p>
 
           <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4">
             Refund Policy

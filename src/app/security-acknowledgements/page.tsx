@@ -19,10 +19,8 @@ const index = () => {
             Security Acknowledgements
           </h2>
           <p className="mb-[20px] pb-[10px] text-[14px] font-[500] leading-[25px] text-[#666]">
-            {siteConfig.name} would like to extend our sincere gratitude to the following security
-            researchers for their invaluable contributions in helping us keep our platform safe. By
-            responsibly disclosing vulnerabilities, they have played a crucial role in protecting
-            our users and our data.
+            {siteConfig.name} thanks security researchers who report problems with this website
+            responsibly. This page names them, with their permission.
           </p>
           <div
             className="bg-[#f9f9f9] border-l-[5px] border-[#cccccc] p-[20px] mt-[30px] mb-[30px]"

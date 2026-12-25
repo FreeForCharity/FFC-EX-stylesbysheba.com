@@ -236,9 +236,10 @@ export function pageKind(url) {
 
 // ---------------------------------------------------------------- reading a post
 const JUNK =
-  / (?:\S*addtoany\S*|a2a_\S+|\S*sharedaddy\S*|sd-\S+|\S*share\S*|\S*social\S*|jp-\S+|\S*related\S*|comments?|comments?[-_]\S+|respond|\S*breadcrumb\S*|\S*pagination\S*|\S*pager\S*|\S*(?:post|nav|page)[-_]?(?:navigation|nav|links)|\S*author[-_]?(?:box|bio|info)\S*|screen-reader-text|(?:\S+[-_])?meta(?:[-_]\S+)?|\S*cat-links\S*|\S*sidebar\S*|widget|likes?-\S+) /i
+  / (?:\S*addtoany\S*|a2a_\S+|\S*sharedaddy\S*|sd-\S+|\S*share\S*|\S*social\S*|jp-\S+|\S*related\S*|comments?|comments?[-_]\S+|respond|\S*breadcrumb\S*|\S*pagination\S*|\S*pager\S*|\S*(?:post|nav|page)[-_]?(?:navigation|nav|links)|\S*author[-_]?(?:box|bio|info)\S*|screen-reader-text|(?:\S+[-_])?meta(?:[-_]\S+)?|\S*cat-links\S*|\S*sidebar\S*|likes?-\S+) /i
 const isJunk = (n) =>
   ['aside', 'nav', 'footer', 'header'].includes(n.tag) ||
+  n.attrs.id === 'ffc-cookie-notice' ||
   JUNK.test(names(n).replace(/ (?:category|tag)-\S+/g, ''))
 
 const BODY_TESTS = [

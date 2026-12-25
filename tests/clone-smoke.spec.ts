@@ -90,7 +90,7 @@ test('Load More adds posts to the home page', async ({ page }) => {
   await page.goto('index.html')
   const posts = page.locator('a[href*="/20"], a[href^="20"]')
   const before = await posts.count()
-  await page.getByText(/^\s*load more\s*$/i).click()
+  await page.locator('.append-button').click()
   await expect.poll(() => posts.count()).toBeGreaterThan(before)
 })
 
@@ -103,4 +103,53 @@ test('price list tabs open and show formatted text', async ({ page }) => {
   await page.goto('services/')
   await expect(page.locator('body')).not.toContainText('<p')
   await expect(page.locator('body')).not.toContainText('</')
+})
+
+test('contact form names each mistake, then hands over to email', async ({ page }) => {
+  await page.goto('contact/')
+  const form = page.locator('#sbs-contact')
+  await form.getByRole('button', { name: 'Send Message' }).click()
+  await expect(form.getByText('This field is required.')).toHaveCount(4)
+  await page.locator('#sbs-first').fill('Test')
+  await page.locator('#sbs-email').fill('test@example.com')
+  await page.locator('#sbs-phone').fill('(804) 555-0100')
+  await page.locator('#sbs-message').fill('Hello')
+  await expect(form.getByText('This field is required.')).toHaveCount(0)
+  await form.getByRole('button', { name: 'Send Message' }).click()
+  await expect(page.locator('#sbs-status')).toContainText('Your email app should open')
+})
+
+// The theme's script needs jQuery first; when it lost that race, the banner,
+// the menu and the post cards never appeared.
+test('home page banner, menu and posts show on every load', async ({ page }) => {
+  for (let i = 0; i < 5; i++) {
+    await page.goto('index.html')
+    await expect(page.locator('#kyma_owl_slider .owl-item').first()).toBeVisible()
+    await expect(page.locator('#nav_menu').getByText('CONTACT MS. SHEBA').first()).toBeVisible()
+  }
+})
+
+test('photo player finds its pictures', async ({ page, request }) => {
+  await page.goto('photo-gallery/')
+  const first = await page.locator('object[data]').first().getAttribute('data')
+  const res = await request.get(new URL(first!, page.url()).href)
+  expect(res.status()).toBe(200)
+})
+
+test('a near-miss address opens the page meant', async ({ page }) => {
+  await page.goto('Service/')
+  await expect(page).toHaveURL(/\/services\/$/)
+})
+
+test('declining cookies switches statistics off', async ({ page }) => {
+  await page.goto('index.html')
+  await page.getByRole('button', { name: 'Decline' }).click()
+  const last = await page.evaluate(() => {
+    const layer = (window as unknown as { dataLayer: IArguments[] }).dataLayer
+    return Array.from(layer)
+      .filter((e) => e[0] === 'consent' && e[1] === 'update')
+      .map((e) => (e[2] as Record<string, string>).analytics_storage)
+      .pop()
+  })
+  expect(last).toBe('denied')
 })
