@@ -342,6 +342,9 @@
     ;['visibility', 'opacity', 'animationName', 'position', 'left', 'top'].forEach(function (p) {
       card.style[p] = ''
     })
+    ;[card].concat(all(card, function (n) { return /(^|\s)animated(\s|$)/.test(attr(n, 'class')) })).forEach(function (n) { // prettier-ignore
+      if (/(^|\s)animated(\s|$)/.test(attr(n, 'class'))) n.classList.add('visible')
+    })
     // "Comments Off on <title>"
     texts(card).forEach(function (t) {
       if (oldTitle.length > 5 && t.nodeValue.indexOf(oldTitle) >= 0)

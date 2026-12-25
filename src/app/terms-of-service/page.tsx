@@ -16,7 +16,7 @@ export default function TermsOfService() {
         <div className="aria-font">
           {/* Effective Date */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 11-20-2024</em>
+            <em>Effective Date: 12-24-2026</em>
           </p>
 
           {/* Main Title */}
@@ -56,30 +56,10 @@ export default function TermsOfService() {
             out in our Privacy Policy.
           </p>
 
-          {/* Eligibility */}
-          <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
-            Eligibility
-          </h1>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our Services are available only to individuals who are at least 18 years old. By using
-            our Services, you represent and warrant that you are at least 18 years of age.
-          </p>
-
           {/* Use of Services */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
             Use of Services
           </h1>
-
-          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
-            Account Registration
-          </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            To access certain features of our Services, you may be required to register for an
-            account. You agree to provide accurate, current, and complete information during the
-            registration process and to update such information to keep it accurate, current, and
-            complete. You are responsible for safeguarding your password and for any activities or
-            actions under your account.
-          </p>
 
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Prohibited Activities
@@ -103,7 +83,7 @@ export default function TermsOfService() {
               Collecting or storing personal data about other users without their consent.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Using the Services to solicit funds outside the scope of {charityName}’s mission.
+              Using the Services to solicit funds without {charityName}’s consent.
             </li>
           </ul>
 
@@ -214,11 +194,10 @@ export default function TermsOfService() {
             Indemnification
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You agree to indemnify, defend, and hold harmless {charityName}, its officers,
-            directors, employees, and agents, from and against any and all claims, liabilities,
-            damages, losses, and expenses, including reasonable attorneys’ fees, arising out of or
-            in any way connected with your access to or use of our Services, or your violation of
-            these Terms.
+            You agree to indemnify, defend, and hold harmless {charityName}, its owner, employees,
+            and agents, from and against any and all claims, liabilities, damages, losses, and
+            expenses, including reasonable attorneys’ fees, arising out of or in any way connected
+            with your access to or use of our Services, or your violation of these Terms.
           </p>
 
           {/* Governing Law */}
@@ -259,7 +238,7 @@ export default function TermsOfService() {
           </p>
           <ContactDetails />
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] pt-[10px]">
-            Thank you for supporting {charityName} and for complying with these Terms of Service.
+            Thank you for visiting {charityName}.
           </p>
         </div>
       </div>

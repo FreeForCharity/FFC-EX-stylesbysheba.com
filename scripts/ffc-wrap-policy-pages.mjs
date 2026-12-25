@@ -181,7 +181,7 @@ export function liftRelativeUrls(html, depth) {
       /(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,
       (m, a, css, z) => a + liftCssUrls(css, up) + z,
     )
-    .replace(/(\sstyle=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
+    .replace(/(\s(?:style|data-bg-image)=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
       dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
     );
 }
@@ -193,7 +193,7 @@ export function liftRelativeUrls(html, depth) {
  */
 function liftCssUrls(css, up) {
   return css.replace(
-    /(?<![\w$.-])(url\(\s*)("|'|&quot;|&#39;|&#x27;)?((?:(?!&quot;|&#39;|&#x27;)[^"')])+?)\2?(\s*\))/gi,
+    /(?<![\w$.-])(url\(\s*)("|'|&quot;|&#0?39;|&#x27;)?((?:(?!&quot;|&#0?39;|&#x27;)[^"')])+?)\2?(\s*\))/gi,
     (m, a, q = '', v, z) => `${a}${q}${lift(v, up)}${q}${z}`,
   );
 }
@@ -271,6 +271,7 @@ export function wrapNotFoundPage(shellHtml, notFoundHtml) {
   const out = wrapPolicyPage(shellHtml, notFoundHtml, null, m[1]);
   if (!out) return null;
   return out
+    .replace(/<head[^>]*>/i, (h) => `${h}<script src="${m[1]}near-miss.js"></script>`)
     .replace(/<meta\b[^>]*\sname=["']robots["'][^>]*>/gi, '')
     .replace(/<\/title>/i, () => '</title><meta name="robots" content="noindex, nofollow">');
 }
