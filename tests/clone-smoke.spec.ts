@@ -129,11 +129,17 @@ test('home page banner, menu and posts show on every load', async ({ page }) => 
   }
 })
 
-test('photo player finds its pictures', async ({ page, request }) => {
+test('photo player shows its first pictures', async ({ page }) => {
+  const pictures: number[] = []
+  page.on('response', (r) => {
+    if (r.request().resourceType() === 'image' && r.url().includes('/_ffc-assets/'))
+      pictures.push(r.status())
+  })
   await page.goto('photo-gallery/')
-  const first = await page.locator('object[data]').first().getAttribute('data')
-  const res = await request.get(new URL(first!, page.url()).href)
-  expect(res.status()).toBe(200)
+  const player = page.locator('[class*="pa-gallery-player"]').first()
+  await player.scrollIntoViewIfNeeded()
+  await expect(player.locator('img').first()).toBeVisible()
+  expect(pictures.filter((status) => status >= 400)).toEqual([])
 })
 
 test('a near-miss address opens the page meant', async ({ page }) => {
