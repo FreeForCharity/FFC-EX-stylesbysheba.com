@@ -90,7 +90,7 @@ test('Load More adds posts to the home page', async ({ page }) => {
   await page.goto('index.html')
   const posts = page.locator('a[href*="/20"], a[href^="20"]')
   const before = await posts.count()
-  await page.getByText(/^\s*load more\s*$/i).click()
+  await page.locator('.append-button').click()
   await expect.poll(() => posts.count()).toBeGreaterThan(before)
 })
 
