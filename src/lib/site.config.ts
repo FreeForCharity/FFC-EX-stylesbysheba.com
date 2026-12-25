@@ -164,7 +164,7 @@ export const siteConfig: SiteConfig = {
     'Styles By Sheba is a mobile hair stylist serving Richmond, Virginia and beyond, with natural hair care, braids, locs, color and the Styles for Grades program.',
   shortDescription:
     'Styles By Sheba is a mobile hair stylist serving Richmond, Virginia and beyond, with natural hair care, braids, locs, color and the Styles for Grades program.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://stylesbysheba.com',
   twitterHandle: '@stylesbysheba',
   contactEmail: 'info@stylesbysheba.com',
   keywords: ['hair stylist', 'mobile stylist', 'natural hair', 'Richmond VA'],

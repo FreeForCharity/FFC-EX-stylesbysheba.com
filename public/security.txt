@@ -16,7 +16,7 @@
 Expires: 2027-12-31T00:00:00.000Z
 Contact: mailto:info@stylesbysheba.com
 Preferred-Languages: en
-Canonical: https://freeforcharity.github.io/FFC-EX-stylesbysheba.com/.well-known/security.txt
-Canonical: https://freeforcharity.github.io/FFC-EX-stylesbysheba.com/security.txt
-Policy: https://freeforcharity.github.io/FFC-EX-stylesbysheba.com/vulnerability-disclosure-policy
-Acknowledgments: https://freeforcharity.github.io/FFC-EX-stylesbysheba.com/security-acknowledgements
+Canonical: https://stylesbysheba.com/.well-known/security.txt
+Canonical: https://stylesbysheba.com/security.txt
+Policy: https://stylesbysheba.com/vulnerability-disclosure-policy
+Acknowledgments: https://stylesbysheba.com/security-acknowledgements

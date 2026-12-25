@@ -379,6 +379,8 @@
     setLinks(card, 'categories', 'category', post.categories || [], base)
     if (post.author) setLinks(card, 'author', 'author', [post.author], base)
     setImage(card, post, base)
+    // Old posts hold long web addresses with no place to break.
+    card.style.overflowWrap = 'anywhere'
     return card
   }
 
