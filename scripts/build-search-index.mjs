@@ -35,6 +35,12 @@ export function capText(full, cap = TEXT_CAP) {
   return more.size ? { text, more: [...more].join(' ') } : { text }
 }
 
+// The theme prints a comment count and the title above the page text.
+function withoutTitle(text, title) {
+  const rest = text.replace(/^0 /, '')
+  return rest.startsWith(title) ? rest.slice(title.length).trim() || title : rest
+}
+
 export function buildIndex(dir) {
   const files = pageFiles(dir).filter(({ url }) => pageKind(url))
   const pages = files.map(({ file, url }) => ({ url, html: readFileSync(file, 'utf8') }))
@@ -45,7 +51,12 @@ export function buildIndex(dir) {
     .map(({ url, html }) => ({ url, ...readPage(html, url, endings) }))
     .filter((p) => p.title)
     .sort(newestFirst)
-    .map(({ url, title, date, text }) => ({ url, title, date, ...capText(text) }))
+    .map(({ url, title, date, text }) => ({
+      url,
+      title,
+      date,
+      ...capText(withoutTitle(text, title)),
+    }))
 }
 
 function main() {
