@@ -44,3 +44,14 @@ body #logo{grid-template-columns:84px minmax(0,1fr);column-gap:12px;padding-righ
 body #logo .site-title a{font-size:clamp(17px,5.4vw,22px)}
 body #logo>.site-description{font-size:12.5px}
 }
+
+/* Long links wrap, category names break between words, and the booking credit is readable on the dark footer. */
+body #main_wrapper{overflow-wrap:break-word}
+body .blog_grid_con .meta a,body .post_title_con .meta a{word-break:normal;overflow-wrap:anywhere}
+body #footer .booksy-business-link{background-color:#fff;border-radius:4px}
+/* On phones, pictures keep their proportions and centre, and the banner text stops before the arrow. */
+@media only screen and (max-width:767px){
+body #main_wrapper .lazyloaded[height],body #main_wrapper .lazyload[height]{height:auto}
+body #main_wrapper div[style*="text-align: center"]>a[style*="margin-left: 1em"]{margin-left:0!important;margin-right:0!important}
+body #kyma_owl_slider .small_subtitle{padding-right:190px}
+}
