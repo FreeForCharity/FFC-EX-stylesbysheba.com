@@ -23,7 +23,9 @@ async function load(source) {
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(30000) })
       const body = Buffer.from(await r.arrayBuffer())
-      if (r.ok && body.length < 20e6 && isPicture(body)) return body
+      const kind = r.headers.get('content-type') ?? ''
+      const code = /\.(?:css|js)$/.test(pathname) && /css|javascript/.test(kind)
+      if (r.ok && body.length < 20e6 && (code || isPicture(body))) return body
       why = `${r.status} ${r.headers.get('content-type')}`
     } catch (e) {
       why = e.message

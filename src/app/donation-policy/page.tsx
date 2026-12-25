@@ -34,9 +34,8 @@ export default function DonationPolicy() {
             </p>
           ) : (
             <p>
-              {siteConfig.name} {`(EIN: ${siteConfig.ein})`} has not yet received IRS recognition as
-              a 501(c)(3) organization, so donations may not be tax-deductible. Please consult a tax
-              advisor before claiming a deduction.
+              Donations to {siteConfig.name} may not be tax-deductible. Please consult a tax advisor
+              before claiming a deduction.
             </p>
           )}
 

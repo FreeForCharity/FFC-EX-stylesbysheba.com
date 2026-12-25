@@ -14,6 +14,7 @@
 # fails if these lines and public/CNAME get out of step.
 
 Expires: 2027-12-31T00:00:00.000Z
+Contact: mailto:info@stylesbysheba.com
 Preferred-Languages: en
 Canonical: https://freeforcharity.github.io/FFC-EX-stylesbysheba.com/.well-known/security.txt
 Canonical: https://freeforcharity.github.io/FFC-EX-stylesbysheba.com/security.txt

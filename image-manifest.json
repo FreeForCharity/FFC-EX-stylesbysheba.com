@@ -478,5 +478,65 @@
   {
     "path": "wp-content/uploads/remote/ff8cceac-dad.jpg",
     "source": "https://4.bp.blogspot.com/-jZW_X0IuKjc/T95AQRa4ZVI/AAAAAAAAHFE/1y4RSzVXQyE/s1600/dad.jpg"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/columns/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/columns/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/gallery/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/gallery/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/group/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/group/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/heading/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/heading/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/image/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/image/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/paragraph/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/paragraph/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/blocks/separator/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/blocks/separator/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/css/buttons.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/css/buttons.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/css/dashicons.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/css/dashicons.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/css/dist/block-editor/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/css/dist/block-editor/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/css/dist/editor/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/css/dist/editor/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/css/dist/preferences/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/css/dist/preferences/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/wp-includes/css/dist/reusable-blocks/style.min.css",
+    "source": "https://c0.wp.com/c/7.2/wp-includes/css/dist/reusable-blocks/style.min.css"
+  },
+  {
+    "path": "wp-content/kept/build/sharedaddy/sharing.min.js",
+    "source": "https://c0.wp.com/p/jetpack/15.5.1/_inc/build/sharedaddy/sharing.min.js"
+  },
+  {
+    "path": "wp-content/kept/publicalbum/embed-ui.min.js",
+    "source": "https://cdn.jsdelivr.net/npm/publicalbum@latest/embed-ui.min.js"
   }
 ]
