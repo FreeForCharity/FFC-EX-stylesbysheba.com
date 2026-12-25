@@ -82,7 +82,11 @@ export function contentRegion(html) {
     const innerEnd = html.lastIndexOf('</', end - 1);
     if (innerEnd >= innerStart) return [innerStart, innerEnd];
   }
-  return null;
+  // The Kyma theme's home page has no content element; its template marks where
+  // the header ends and the footer starts.
+  const top = /<!--\s*End Main Header\s*-->/i.exec(html);
+  const foot = top && /<!--\s*footer\s*-->/i.exec(html.slice(top.index));
+  return foot ? [top.index + top[0].length, top.index + foot.index] : null;
 }
 
 /**
@@ -227,6 +231,10 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   out = out
     .replace(/\s(?:current-menu-item|current_page_item)(?=[\s"'])/g, '')
     .replace(/\saria-current=["']page["']/gi, '');
+  // Home-only helpers: old short addresses and the latest-posts button.
+  out = out
+    .replace(/<script id="ffc-short-links">[\s\S]*?<\/script\b[^>]*>/gi, '')
+    .replace(/<script\b[^>]*load-more\.js[^>]*><\/script\b[^>]*>/gi, '');
   // The shell is the home page: its canonical and description describe `/`.
   out = out.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
   out = out.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
