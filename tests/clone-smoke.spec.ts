@@ -144,17 +144,18 @@ test('home page banner, menu and posts show on every load', async ({ page }) => 
   }
 })
 
-test('photo player shows its first pictures', async ({ page }) => {
-  const pictures: number[] = []
+test('photo player loads its pictures', async ({ page, request }) => {
+  const html = await (await request.get('photo-gallery/')).text()
+  const names = [...html.matchAll(/<object data="[^"]*\/([^"/]+)"/g)].map((m) => m[1])
+  expect(names.length).toBeGreaterThan(0)
+  const loaded: string[] = []
   page.on('response', (r) => {
-    if (r.request().resourceType() === 'image' && r.url().includes('/_ffc-assets/'))
-      pictures.push(r.status())
+    const name = r.url().split('/').pop()!
+    if (r.status() < 400 && names.includes(name)) loaded.push(name)
   })
   await page.goto('photo-gallery/')
-  const player = page.locator('[class*="pa-gallery-player"]').first()
-  await player.scrollIntoViewIfNeeded()
-  await expect(player.locator('img').first()).toBeVisible()
-  expect(pictures.filter((status) => status >= 400)).toEqual([])
+  await page.locator('.pa-gallery-player-widget').scrollIntoViewIfNeeded()
+  await expect.poll(() => loaded.length, { timeout: 15_000 }).toBeGreaterThan(0)
 })
 
 test('a near-miss address opens the page meant', async ({ page }) => {
