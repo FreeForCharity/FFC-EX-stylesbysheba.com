@@ -34,3 +34,5 @@ DEPENDABOT.md
 scripts/ffc-wrap-policy-pages.mjs
 # Static WordPress clone assets (not source)
 public/
+# The words the site's owner edits by hand in GitHub
+content/
