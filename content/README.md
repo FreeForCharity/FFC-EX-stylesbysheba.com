@@ -1,32 +1,28 @@
-# Edit the Styles by Sheba website
+# Styles by Sheba: the words, for AI agents
 
-The parts of the website that change most are in this folder, in plain text. You change a file in
-your web browser, GitHub checks it, and the website updates itself. There is nothing to install.
+This folder holds the words that change most, in plain text. It is written for an AI agent working for the charity: the person says
+what they want in plain English, and the agent makes the change here.
 
-## Make a change
+## Working with the person
 
-1. Sign in to GitHub and open the file you want from the list below.
-2. Press the pencil at the top right of the file and change the words.
-3. Press **Commit changes**, choose **Create a new branch**, then press **Propose changes** and
-   **Create pull request**.
-4. Wait for the check called **Test and Build**. A green tick means the site built. A red cross means
-   something needs fixing: press it, and the last lines say in plain words what and where.
-5. Press **Merge when ready**. The website shows the change a few minutes later.
-
-Nothing changes on the website before step 5, so you can stop at any point.
+- Change only what they asked for. Never invent a price, date, name or fact: ask.
+- Work on a new branch and open a pull request. Show the before and after in plain words.
+- Merge only after they say yes to that change. **Test and Build** must be green first.
+- If the check fails, its last lines say in plain words which file and line to fix. Fix it and go on.
+- Nothing on the website changes before the merge.
 
 ## What each file changes
 
-| File                | Where it shows                                        |
-| ------------------- | ----------------------------------------------------- |
-| `announcement.md`   | A line across the top of every page. Empty for now.   |
-| `specials.md`       | The Specials tab on the Services page                 |
-| `prices.md`         | The other tabs on the Services page                   |
-| `hours.md`          | Hours of operation on the Meet Ms. Sheba page         |
-| `contact-notice.md` | The notice at the top of the Contact page             |
-| `meet-notice.md`    | The notice on the Meet Ms. Sheba page                 |
+| File                | Where it shows                                      |
+| ------------------- | --------------------------------------------------- |
+| `announcement.md`   | A line across the top of every page. Empty for now. |
+| `specials.md`       | The Specials tab on the Services page               |
+| `prices.md`         | The other tabs on the Services page                 |
+| `hours.md`          | Hours of operation on the Meet Ms. Sheba page       |
+| `contact-notice.md` | The notice at the top of the Contact page           |
+| `meet-notice.md`    | The notice on the Meet Ms. Sheba page               |
 
-Lines starting with `#` and a space are notes for you and never show on the website.
+Lines starting with `#` and a space are notes and never show on the website.
 
 ## Examples
 
@@ -48,4 +44,4 @@ Take a notice down by deleting its words. Put a link in any line like this:
 [Book online](https://stylesbysheba.booksy.com/)
 ```
 
-For anything that isn't in this folder, like a new page or a photo, ask Free For Charity.
+Everything else, like a new page or a photo, is in `public/`.

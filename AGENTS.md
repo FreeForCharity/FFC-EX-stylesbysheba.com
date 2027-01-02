@@ -4,6 +4,9 @@
 
 **Organization:** [Free For Charity](https://freeforcharity.org) provides free, professionally built websites for 501(c)(3) nonprofit organizations. Every repo in this organization serves that mission.
 
+**Changing the site's words?** Read [content/README.md](content/README.md) first. It says which file holds
+what, and how to work with the charity's own people.
+
 ---
 
 ## Template Purpose
